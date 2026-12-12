@@ -1,0 +1,203 @@
+=====================================================================
+  PROPNIGHT REVIVAL ON LINUX / STEAMOS - SAFETY, PRIVACY, DISCLAIMER
+=====================================================================
+
+FAN-MADE TEST VERSION - NO GUARANTEED FUNCTIONALITY.
+Confirmed working on a Linux PC (openSUSE) and, by a community tester,
+on a Steam Deck (Desktop Mode). Gaming Mode is not confirmed yet.
+
+Please read this before using the helper. It's short and in plain
+words.
+
+
+---------------------------------------------------------------------
+ 1. WHAT THE HELPER CHANGES ON YOUR COMPUTER
+---------------------------------------------------------------------
+
+It only creates and changes these things:
+
+  ~/.local/share/propnight-revival-linux/
+      Its own folder: the Wine setup ("prefix"), the portable Wine
+      (if used), winetricks, start/stop scripts, icon, log file and
+      ALL downloads (also the .NET / DXVK downloads of winetricks).
+
+  ~/.local/share/applications/propnight-revival.desktop
+  ~/.local/share/applications/propnight-revival-stop.desktop
+      The two entries in your app menu.
+
+  propnight-revival.desktop on your desktop
+      The desktop shortcut.
+
+  Packages: ONLY on normal Linux and ONLY if you say yes. It shows
+  you the exact command first. On SteamOS it never installs packages
+  and never asks for a password.
+
+It does NOT change:
+  - your system files (except packages you agreed to),
+  - your normal Wine setup (~/.wine),
+  - Steam or Steam's Proton setups,
+  - your game files. (The Revival launcher itself adds its mod files
+    to the game folder. That's how the Revival works, not this
+    helper.)
+
+
+---------------------------------------------------------------------
+ 2. WHAT IT DOWNLOADS, AND FROM WHERE
+---------------------------------------------------------------------
+
+  Portable Wine 11.23 staging  (only on SteamOS, or if your Wine is
+                        missing or too old)
+      From:   github.com/Kron4ek/Wine-Builds  (release 11.23)
+      File:   wine-11.23-staging-amd64-wow64.tar.xz  (about 100 MB)
+      Check:  SHA-256 must be exactly
+              fc14d129e6c8944b2f0bfe92740ca114ddfd4c6c4b513703fb7eff6b050fcfc8
+
+  winetricks 20260125
+      From:   github.com/Winetricks/winetricks  (tag 20260125)
+      Check:  SHA-256 must be exactly
+              431f82fc74000e6c864409f1d8fb495d696c03928808e3e8acffc45179312a7b
+
+  .NET Framework 4.8   (through winetricks)
+      From:   Microsoft (download.visualstudio.microsoft.com and
+              download.microsoft.com)
+      Check:  winetricks compares it with a known SHA-256.
+
+  DXVK and VKD3D       (through winetricks)
+      From:   their official GitHub release pages.
+      Check:  HTTPS only. winetricks takes the newest release, so
+              there is no fixed checksum for these two.
+
+  Microsoft Edge WebView2 Runtime
+      From:   Microsoft (go.microsoft.com, redirected to Microsoft's
+              download servers)
+      Check:  HTTPS only, no downgrade on redirects, the final server
+              must belong to Microsoft, the file must be a Windows
+              program of plausible size. Microsoft updates this file
+              often, so a fixed checksum is not possible.
+
+  If a check fails, the helper STOPS and deletes the bad file. It
+  never continues with something that didn't pass.
+
+  Packages from your Linux distribution (only if you agree) come from
+  your distribution's own servers, checked by your package manager.
+
+
+---------------------------------------------------------------------
+ 3. HOW IT PROTECTS YOU
+---------------------------------------------------------------------
+
+  - It refuses to run as administrator (root).
+  - It uses sudo only to install packages, only after showing you
+    the exact command and asking you. On SteamOS: never.
+  - Every download goes over HTTPS only.
+  - Wine and winetricks are checked against fixed checksums.
+  - Sandbox: after setup, Windows programs in this setup can only see
+      C:  (the Wine setup itself) and
+      G:  (your Propnight folder).
+    Wine's Z: drive (your whole disk) and any other extra drives are
+    removed. The Windows folders "Documents", "Desktop", "Downloads",
+    "Templates" and so on no longer point into your real home folder.
+    Because Wine updates can bring those links back, the launcher
+    shortcut removes them again on every start.
+  - If the setup is cancelled or fails half way, the sandbox is
+    applied before the helper exits.
+  - All its files are readable only by your own user.
+  - Windows installers can't add menu entries or file associations to
+    your desktop (winemenubuilder is switched off).
+  - "Uninstall Propnight Revival" asks first, then removes everything
+    the helper made, and only that:
+      - the helper puts a marker file into its own folder; without
+        that marker, or if the folder is a link to somewhere else,
+        uninstall refuses and deletes nothing,
+      - menu and desktop entries are only deleted if they contain the
+        helper's own path,
+      - links inside the Wine setup (for example to your game folder)
+        are removed as links only - the game itself stays.
+  - Temporary files are kept inside the helper's folder and are
+    deleted at the end of every run, also if a run fails.
+  - The helper is one readable bash script. You can check every
+    command before you run it.
+  - If the launcher or the game is still running, the helper stops
+    instead of closing them.
+
+
+---------------------------------------------------------------------
+ 4. HONEST LIMITS - PLEASE READ
+---------------------------------------------------------------------
+
+  No setup is 100 % secure. These limits remain:
+
+  - Wine is NOT a security wall. Hiding drives keeps normal Windows
+    programs away from your files, but:
+      - a program written to attack Linux can still talk to your
+        system directly,
+      - Wine can still reach Linux paths through a special path
+        syntax ("\\?\unix\..." and the "/" entry in file dialogs),
+      - a USB stick plugged in while the launcher runs can get a
+        drive letter,
+      - right after a Wine update there is a short window (up to
+        about one minute) before the shortcut removes restored links.
+    Only run a launcher you trust.
+
+  - The Propnight Revival launcher and its mods are made by other
+    people. This helper can't check what they do. Get the launcher
+    ONLY from the official Propnight Revival website or Discord.
+
+  - DXVK, VKD3D and WebView2 are checked by connection and source,
+    not by a fixed checksum (see section 2).
+
+  For the strongest separation, use a separate Linux user account
+  just for games. Then a Windows program can't reach your personal
+  files at all.
+
+
+---------------------------------------------------------------------
+ 5. PRIVACY
+---------------------------------------------------------------------
+
+  - The helper collects NO personal data.
+  - It sends NOTHING anywhere. No tracking, no telemetry, no
+    analytics, no account.
+  - It only downloads software from the sources in section 2. Like
+    with any download, those servers see your IP address and their
+    own privacy policies apply.
+  - The log file (install.log) stays on your computer. It contains
+    your folder paths and therefore your Linux user name. Replace
+    the user name before you share the log with anyone (or with an
+    AI assistant).
+  - Your Propnight Revival account, friends list and game data are
+    handled by the Revival launcher and the Revival servers, under the
+    Revival team's own rules - not by this helper.
+
+
+---------------------------------------------------------------------
+ 6. DISCLAIMER
+---------------------------------------------------------------------
+
+  - This is an UNOFFICIAL community project. It is not made by,
+    endorsed by or affiliated with the Propnight Revival team,
+    Fntastic, MyTona, Valve, Microsoft, the Wine project, the
+    winetricks project or Kron4ek. All names and trademarks belong
+    to their owners.
+
+  - The software is provided "AS IS", WITHOUT ANY WARRANTY, to the
+    extent permitted by law. You use it AT YOUR OWN RISK. The authors
+    are not liable for any damage, data loss, account problems or
+    other issues caused by using it.
+
+  - By running it you accept the licenses of the software it
+    downloads, in particular Microsoft's license terms for .NET
+    Framework 4.8 and the Microsoft Edge WebView2 Runtime, and the
+    licenses of Wine (LGPL), winetricks (LGPL), DXVK and VKD3D.
+
+  - Whether you may use the Revival launcher and its mods with your
+    copy of Propnight is your own responsibility.
+
+  - The helper doesn't contain or share any Microsoft, Propnight or
+    Revival files. It only downloads them from their official sources
+    or uses files you provide.
+
+  - Please don't ask the Propnight Revival team for Linux or SteamOS
+    support. They don't offer it.
+
+  License: MIT (see the LICENSE file).

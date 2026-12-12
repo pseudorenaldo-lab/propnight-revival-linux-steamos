@@ -1,0 +1,356 @@
+=====================================================================
+  PROPNIGHT REVIVAL ON STEAM DECK (STEAMOS) - STEP BY STEP GUIDE
+  Unofficial community helper. Not made by the Propnight Revival team.
+=====================================================================
+
+This guide explains everything from the very beginning.
+You don't need any Linux experience. Just follow the steps in order.
+
+Good to know for Steam Deck:
+  - You do NOT need a password (no sudo) and you do NOT have to unlock
+    or change SteamOS. Everything stays in your home folder.
+  - SteamOS updates don't touch it (it's all in your home folder).
+  - It works with the game on the internal storage AND on an SD card.
+
+Takes about: 10 minutes of your time + 10 to 30 minutes of waiting.
+
+PLEASE NOTE: this is a fan-made TEST version with no guaranteed
+functionality. It was confirmed on a Linux PC and by a community
+tester on a Steam Deck (Desktop Mode). Gaming Mode is not confirmed
+yet - please tell the community whether it worked for you.
+
+
+---------------------------------------------------------------------
+ CONTROLS IN DESKTOP MODE (you'll need them)
+---------------------------------------------------------------------
+
+  Move the mouse ........ right trackpad
+  Left click ............ R2 (right trigger) or press the trackpad
+  Right click ........... L2 (left trigger)
+  On-screen keyboard .... STEAM button + X
+  Scroll ................ left trackpad
+
+A USB or Bluetooth keyboard and mouse make it easier, but you don't
+need them.
+
+
+---------------------------------------------------------------------
+ STEP 1 - CHECK WHAT YOU NEED
+---------------------------------------------------------------------
+
+  [ ] Propnight is installed in Steam.
+      (Library -> Propnight -> it must say "PLAY", not "INSTALL")
+
+  [ ] About 3 GB of free space.
+
+  [ ] Wi-Fi connected.
+
+  [ ] Battery charged or charger plugged in (the setup takes a while).
+
+
+---------------------------------------------------------------------
+ STEP 2 - SWITCH TO DESKTOP MODE
+---------------------------------------------------------------------
+
+  1. Press the STEAM button.
+  2. Go to "Power".
+  3. Choose "Switch to Desktop".
+
+You now see a normal computer desktop.
+
+
+---------------------------------------------------------------------
+ STEP 3 - GET THE FILES
+---------------------------------------------------------------------
+
+You need a web browser or Discord for the downloads.
+No browser yet? Open "Discover" (the shopping bag icon in the
+taskbar), search "Firefox", click "Install".
+
+  1. Download the ZIP file of this helper
+     (propnight-revival-steamos.zip). It goes to your "Downloads"
+     folder.
+
+  2. Download  PropnightRevival.exe  from the OFFICIAL
+     Propnight Revival website or the official Discord.
+     Leaving it in "Downloads" is easiest, but the helper also finds
+     it on the Desktop or in your home folder, or lets you pick it.
+
+     IMPORTANT: never use a launcher from anywhere else.
+
+  3. Open the file manager "Dolphin" (folder icon in the taskbar)
+     and go to "Downloads".
+
+  4. EXTRACT THE ZIP FIRST: right-click the ZIP (L2) -> "Extract" ->
+     "Extract archive here". You get a folder called
+     propnight-revival-steamos .
+
+     Don't start anything from inside the ZIP without extracting.
+     It won't work there.
+
+
+---------------------------------------------------------------------
+ STEP 4 - START THE HELPER (ONE CLICK)
+---------------------------------------------------------------------
+
+Open the extracted folder  propnight-revival-steamos  and
+double-click:
+
+    Install Propnight Revival
+
+  - SteamOS asks if you really want to run it.
+    Choose "Execute" / "Continue" / "Open".
+  - A terminal window opens (it shows the details) and the setup
+    window opens on top of it. Leave both open.
+
+DOUBLE-CLICK DOESN'T WORK? Use this way instead:
+
+  1. Open the app menu (Steam Deck logo, bottom left) -> "System" ->
+     "Konsole".
+  2. Type this line (STEAM + X opens the keyboard) and press Enter:
+
+       bash ~/Downloads/propnight-revival-steamos/install-propnight-revival.sh
+
+Do NOT put "sudo" in front of it. It isn't needed and the helper
+refuses to run that way.
+
+
+---------------------------------------------------------------------
+ STEP 5 - CLICK THROUGH THE SETUP WINDOW
+---------------------------------------------------------------------
+
+  1. WELCOME
+     Shows what will happen, step by step. Click "Next".
+
+  2. PLEASE READ BEFORE YOU INSTALL
+     A short notice: fan-made test version, no warranty, what gets
+     downloaded, privacy. Read it, tick
+       [x] I have read this and want to continue
+     and click "Install". (The button only works after the tick.)
+
+  3. PROGRESS
+     A bar shows "Step X of 13" and what is happening right now.
+     More details scroll by in the terminal window behind it.
+
+Windows that MAY pop up in between:
+  - "Which one?" (a list): you have more than one
+    PropnightRevival.exe. The newest is selected. Click OK.
+  - "Select PropnightRevival.exe" (a file window): the helper
+    couldn't find it. Pick the file and click OK.
+
+On the Steam Deck it never asks for a password.
+
+No setup window, only the terminal? Then type  y  and press Enter
+when it asks (STEAM + X for the keyboard).
+
+
+---------------------------------------------------------------------
+ STEP 6 - WAIT
+---------------------------------------------------------------------
+
+Now the helper downloads and sets up everything. This takes 10 to 30
+minutes. It downloads its own Wine (about 100 MB) - this is normal
+and stays inside its own folder.
+
+  - Small windows may pop up during this time. Don't close them.
+  - It may look stuck for a few minutes. It isn't. Just wait.
+  - Don't let the Deck go to sleep: keep the charger in and touch the
+    trackpad now and then (or set the sleep time higher in the
+    settings). "Cancel" stops the setup safely; you can start it
+    again later.
+
+At the end you see the window "All done!" with how to play.
+Click OK. In the terminal, press Enter to close it.
+
+
+---------------------------------------------------------------------
+ STEP 7 - FIRST START (IN DESKTOP MODE)
+---------------------------------------------------------------------
+
+  1. Double-click "Propnight Revival" on the desktop.
+     The first time, SteamOS may ask if you trust it -> "Execute" /
+     "Continue". Only once.
+
+  2. The launcher opens. It may ask for the Propnight folder.
+     Click into the "File name" box, type  G:\  (STEAM + X for the
+     keyboard) and click "Use this folder".
+     (G: is your Steam copy of Propnight - also if it's on the SD
+     card. The helper set it up.)
+
+  3. Wait until the bottom of the launcher shows it is ready (a green
+     dot). It may check some files first.
+
+  4. Log in as usual and click PLAY.
+
+Do this first start in Desktop Mode, so the login and folder setup
+are done. After that you can also use Gaming Mode (next step).
+
+
+---------------------------------------------------------------------
+ STEP 8 - PLAY FROM GAMING MODE (OPTIONAL)
+---------------------------------------------------------------------
+
+This adds "Propnight Revival" to your Steam library, so you can start
+it without Desktop Mode.
+
+Still in Desktop Mode:
+
+  1. Open Steam (desktop icon or app menu).
+  2. Top menu: "Games" -> "Add a Non-Steam Game to My Library...".
+  3. Click "Browse...".
+  4. In the file window:
+       - set the file type (bottom) to "All Files",
+       - the folder is hidden, so type or paste this path into the
+         location / file name field (STEAM + X for the keyboard):
+           /home/deck/.local/share/propnight-revival-linux/start.sh
+         (or press Ctrl+H / right-click -> "Show hidden files" and
+          click your way there)
+       - choose  start.sh
+  5. Click "Add Selected Programs".
+  6. In your library, right-click the new entry -> "Properties":
+       - rename it to  Propnight Revival ,
+       - do NOT turn on "Compatibility" / Proton for it.
+
+Go back to Gaming Mode: double-click "Return to Gaming Mode" on the
+desktop.
+
+In Gaming Mode: Library -> Non-Steam -> Propnight Revival -> PLAY.
+
+  - In the launcher, use the right trackpad as mouse.
+  - If buttons don't work in the game: press STEAM -> Controller
+    settings for this entry -> choose the template
+    "Keyboard (WASD) and Mouse".
+
+Note: Gaming Mode support is newer and less tested than Desktop Mode.
+If something doesn't work there, use Desktop Mode and tell the
+community what happened.
+
+
+---------------------------------------------------------------------
+ RECOMMENDED GAME SETTINGS (STEAM DECK)
+---------------------------------------------------------------------
+
+In the game: Settings -> Graphics
+
+  DirectX ............. 11  (much faster! restart the game after)
+  Aspect ratio ........ 16:10
+  Resolution .......... 1280 x 800
+  Render scaling ...... 80 to 100 %
+  FPS limit ........... 60 (or 40 for longer battery life)
+  Anti-aliasing ....... Low
+  Everything else ..... Low
+
+The small number in the top left corner is your FPS.
+
+
+---------------------------------------------------------------------
+ IF THE GAME OR LAUNCHER GETS STUCK
+---------------------------------------------------------------------
+
+Desktop Mode:
+  App menu -> search "Force close" -> "Propnight Revival - Force close"
+
+Gaming Mode:
+  Press STEAM -> "Exit game".
+  If that doesn't help: switch to Desktop Mode and use Force close.
+
+
+---------------------------------------------------------------------
+ IF SOMETHING GOES WRONG
+---------------------------------------------------------------------
+
+First, always try this: start the helper again (STEP 4).
+
+Red popups "Update check failed" / "Could not start" with
+"Unknown error -2146893785"?
+  You still have the old Wine from an earlier version of this helper.
+  Download the newest helper ZIP, extract it and start it again
+  (STEP 3 + 4). It updates Wine, your setup and login stay.
+
+A window "Setup stopped" appeared?
+  It says what went wrong and where the log file is. Nothing
+  dangerous happened. Read the message, then start the helper again.
+  Still stuck? Give AI-HELP.txt + the log to an AI (see below).
+It repairs the setup and continues where it stopped. A second run
+only takes a minute.
+
+The easiest way to get help:
+  Open an AI assistant (for example ChatGPT, Claude or Gemini), give
+  it the file  AI-HELP.txt  from the helper folder, and describe what
+  happens (a screenshot of the error helps a lot - STEAM + R1 takes a
+  screenshot). AI-HELP.txt tells the AI exactly how this helper works
+  and how to fix common problems.
+
+Common problems:
+
+Problem: Double-clicking "Install Propnight Revival" does nothing
+  -> Use the Konsole way from STEP 4.
+
+Problem: The launcher window stays completely BLACK
+  -> Start the helper again.
+
+Problem: The mouse cursor is INVISIBLE inside the launcher
+  -> Always start it with the "Propnight Revival" shortcut, not any
+     other way.
+
+Problem: The game hangs at "Initializing matchmaking"
+  -> Start the game from the LAUNCHER, not with the normal Propnight
+     entry in Steam.
+  -> After Steam updated Propnight: start the launcher once, it
+     restores its files.
+
+Problem: The launcher can't find the game / there is no G: drive
+  -> Make sure Propnight is installed, start the helper again.
+  -> In the launcher: settings (gear icon) -> choose  G:\ .
+
+Problem: "Download check failed ... wrong SHA-256"
+     or "redirected to an unexpected server"
+  -> The helper stopped on purpose, for your safety. Check your Wi-Fi
+     and try again later. Don't try to work around it.
+
+The log file (for helpers or the AI):
+    /home/deck/.local/share/propnight-revival-linux/install.log
+
+
+---------------------------------------------------------------------
+ UPDATE / REPAIR / UNINSTALL
+---------------------------------------------------------------------
+
+Repair or update:
+    Double-click "Install Propnight Revival" again.
+
+Remove EVERYTHING again (back to the start), in Desktop Mode:
+    Double-click "Uninstall Propnight Revival" in the helper folder.
+    A window asks once -> click "Remove everything".
+    (Without a window: type  y  in the terminal and press Enter.)
+
+  This removes its Wine, the setup (with the launcher's saved login),
+  winetricks, ALL downloads, the scripts, the log and all shortcuts.
+  Nothing else on your Steam Deck is touched. It ONLY removes what
+  the helper itself created. If its folder was not made by the
+  helper, it refuses and deletes nothing.
+
+  Double-click doesn't work? Konsole:
+    bash ~/Downloads/propnight-revival-steamos/install-propnight-revival.sh --uninstall
+
+  If you added it to Steam (STEP 8), remove that entry in Steam too.
+  To also undo the Revival files in your game folder:
+  Steam -> Propnight -> Properties -> Installed Files
+  -> "Verify integrity of game files".
+
+
+---------------------------------------------------------------------
+ SAFETY, PRIVACY, DISCLAIMER
+---------------------------------------------------------------------
+
+Short version:
+  - Never runs as administrator, never asks for a password on the
+    Steam Deck, doesn't change SteamOS.
+  - Its own Wine and winetricks are checked against fixed checksums.
+  - Windows programs normally only see the game folder, not your personal
+    files.
+  - Collects no personal data, sends nothing anywhere.
+  - Unofficial fan-made test version, provided "as is", without
+    warranty and without guaranteed functionality, at your own risk.
+
+Full text: SAFETY-AND-PRIVACY.txt   License: MIT (LICENSE file).

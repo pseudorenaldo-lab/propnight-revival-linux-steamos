@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install Propnight Revival
+Comment=Opens a terminal and runs install-propnight-revival.sh from this folder
+Exec=bash -c 'd="${0#file://}"; cd "$(dirname "$d")" && bash ./install-propnight-revival.sh; echo; read -r -p "Press Enter to close this window. " _' %k
+Icon=system-software-install
+Terminal=true
+Categories=Game;

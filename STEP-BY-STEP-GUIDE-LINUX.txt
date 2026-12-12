@@ -1,0 +1,336 @@
+=====================================================================
+  PROPNIGHT REVIVAL ON LINUX - STEP BY STEP GUIDE
+  Unofficial community helper. Not made by the Propnight Revival team.
+=====================================================================
+
+This guide explains everything from the very beginning.
+You don't need any Linux experience. Just follow the steps in order.
+
+Using a Steam Deck? Use the SteamOS package (propnight-revival-steamos.zip)
+instead, it has its own guide.
+
+Takes about: 5 minutes of your time + 10 to 30 minutes of waiting.
+
+
+---------------------------------------------------------------------
+ WHAT IS THIS?
+---------------------------------------------------------------------
+
+The Propnight Revival launcher is a Windows program. Linux can't run
+it on its own. This helper sets up everything it needs, fully
+automatically:
+
+  - Wine (lets Linux run Windows programs). If your computer doesn't
+    have a new enough Wine, the helper brings its own. You don't
+    have to install anything.
+  - .NET 4.8 and WebView2 (things the launcher is built on)
+  - graphics fixes so the game runs fast
+  - a shortcut on your desktop, so you can start it with a double-click
+
+You double-click ONE file, click through a small setup window, and
+wait.
+
+PLEASE NOTE: this is a fan-made TEST version. It works on the systems
+it was tested on, but it is not guaranteed to work on every system.
+
+
+---------------------------------------------------------------------
+ STEP 1 - CHECK WHAT YOU NEED
+---------------------------------------------------------------------
+
+  [ ] Propnight is installed in Steam.
+      (Library -> Propnight -> it must say "PLAY", not "INSTALL")
+
+  [ ] You have about 3 GB of free space.
+
+  [ ] You are connected to the internet.
+
+That's it. You don't have to install anything else yourself.
+
+
+---------------------------------------------------------------------
+ STEP 2 - GET THE FILES
+---------------------------------------------------------------------
+
+  1. Download the ZIP file of this helper.
+
+  2. EXTRACT IT FIRST: right-click the ZIP -> "Extract here"
+     (or "Extract archive here"). You get a folder called
+     propnight-revival-linux .
+
+     Don't start anything from inside the ZIP without extracting.
+     It won't work there.
+
+  3. Download  PropnightRevival.exe  from the OFFICIAL
+     Propnight Revival website or the official Discord.
+     Leaving it in "Downloads" is easiest, but the helper also finds
+     it on the Desktop or in your home folder, or lets you pick it.
+
+     IMPORTANT: never use a launcher from anywhere else.
+
+You do NOT need to double-click the .exe. The helper takes care of it.
+
+
+---------------------------------------------------------------------
+ STEP 3 - START THE HELPER (ONE CLICK)
+---------------------------------------------------------------------
+
+Open the extracted folder  propnight-revival-linux  and double-click:
+
+    Install Propnight Revival
+
+  - Your system may ask if you really want to run it.
+    Choose "Execute", "Run" or "Continue".
+  - A terminal window opens (it shows the details) and the setup
+    window opens on top of it. Leave both open.
+
+DOUBLE-CLICK DOESN'T WORK? (happens on some desktops, e.g. GNOME)
+Then use this way instead:
+
+  1. Open a terminal:
+       KDE:   app menu -> type  Konsole  -> Enter
+       GNOME: Super/Windows key -> type  Terminal  -> Enter
+  2. Type  bash  and ONE space (don't press Enter yet).
+  3. Drag the file  install-propnight-revival.sh  from the folder
+     into the terminal window. KDE asks what to do with it:
+     choose "Paste Location" (NOT "Move Here").
+  4. Press Enter.
+
+Do NOT put "sudo" in front of it. The helper refuses to run that way
+on purpose, because it's safer.
+
+
+---------------------------------------------------------------------
+ STEP 4 - CLICK THROUGH THE SETUP WINDOW
+---------------------------------------------------------------------
+
+The setup window guides you. It looks like this:
+
+  1. WELCOME
+     Shows what will happen, step by step. Click "Next".
+
+  2. PLEASE READ BEFORE YOU INSTALL
+     A short notice: fan-made test version, no warranty, what gets
+     downloaded, privacy. Read it, tick
+       [x] I have read this and want to continue
+     and click "Install". (The button only works after the tick.)
+
+  3. PROGRESS
+     A bar shows "Step X of 13" and what is happening right now.
+     More details scroll by in the terminal window behind it.
+
+Questions that MAY pop up in between (answer with Yes / No):
+
+  "Install now?"
+      The window lists the packages and the exact command first.
+      - Optional extras (nicer icon, graphics check): "No" is fine.
+      - A graphics (Vulkan) driver: say "Yes", the game would be
+        extremely slow without it.
+      If you say Yes, your Linux password is asked for in the
+      terminal window. Nothing appears while you type it - that's
+      normal. Type it and press Enter.
+
+  "Which one?" (a list)
+      You have more than one PropnightRevival.exe. The newest is
+      already selected. Click OK.
+
+  "Select PropnightRevival.exe" (a file window)
+      The helper couldn't find it. Pick the file and click OK.
+
+  "Rebuild it now?"
+      Only if you switched between your own Wine and the helper's
+      Wine. Say Yes (you'll have to log in to the launcher again).
+
+No setup window, only the terminal? Then the same questions are asked
+in the terminal: type  y  (yes) or  n  (no) and press Enter.
+
+
+---------------------------------------------------------------------
+ STEP 5 - WAIT
+---------------------------------------------------------------------
+
+Now the helper installs everything. This takes 10 to 30 minutes.
+Most of the time is the ".NET Framework 4.8" step.
+
+  - Small windows may pop up during this time. Don't close them.
+  - It may look stuck for a few minutes. It isn't. Just wait.
+  - Don't close the windows while it works. ("Cancel" stops the
+    setup safely; you can start it again later.)
+
+At the end you see the window "All done!" with how to play.
+Click OK. In the terminal, press Enter to close it.
+
+
+---------------------------------------------------------------------
+ STEP 6 - FIRST START
+---------------------------------------------------------------------
+
+  1. Double-click "Propnight Revival" on your desktop.
+     (Or open your app menu and search for "Propnight Revival".)
+
+     The first time, your desktop may ask if you trust this file.
+     Click "Trust" / "Allow launching" / "Execute". Only once.
+
+  2. The launcher opens. It may ask for the Propnight folder.
+     Choose the drive  G:\  and click "Use this folder".
+     (G: is your Steam copy of Propnight. The helper set it up.)
+
+     You can also type  G:\  into the "File name" box.
+
+  3. Wait until the bottom of the launcher shows it is ready (a green
+     dot). It may check some files first.
+
+  4. Log in as usual and click PLAY.
+
+  5. You can minimize the launcher while you play.
+
+
+---------------------------------------------------------------------
+ STEP 7 - PLAYING FROM NOW ON
+---------------------------------------------------------------------
+
+Every time you want to play:
+
+    Desktop -> double-click "Propnight Revival" -> PLAY
+
+IMPORTANT:
+  - Always start the game from the LAUNCHER, not from Steam.
+    Starting from Steam won't work with the Revival servers.
+  - Steam won't show the game as "running". That's normal.
+
+
+---------------------------------------------------------------------
+ RECOMMENDED GAME SETTINGS (for laptops / weaker PCs)
+---------------------------------------------------------------------
+
+In the game: Settings -> Graphics
+
+  DirectX ............. 11  (much faster on Linux! restart the game after)
+  Render scaling ...... 75 to 80 %
+  FPS limit ........... 60
+  Anti-aliasing ....... Low or Medium
+  Aspect ratio ........ the one your screen really has
+                        (many laptops: 16:10 and 1920 x 1200)
+
+Also: plug in your charger and set your power profile to
+"Performance".
+
+The small number in the top left corner is your FPS (frames per
+second). 60 means everything runs smoothly.
+
+
+---------------------------------------------------------------------
+ IF THE GAME OR LAUNCHER GETS STUCK
+---------------------------------------------------------------------
+
+Open your app menu and start:
+
+    Propnight Revival - Force close
+
+It closes the game and the launcher immediately, even in fullscreen.
+
+Tip: you can put this on a key. In your system settings go to
+Keyboard -> Shortcuts, add a new shortcut for the app
+"Propnight Revival - Force close" (for example Meta+Shift+P).
+
+
+---------------------------------------------------------------------
+ IF SOMETHING GOES WRONG
+---------------------------------------------------------------------
+
+First, always try this: start the helper again (STEP 3).
+
+A window "Setup stopped" appeared?
+  It says what went wrong and where the log file is. Nothing
+  dangerous happened. Read the message, then start the helper again.
+  Still stuck? Give AI-HELP.txt + the log to an AI (see below).
+It repairs the setup and continues where it stopped. A second run
+only takes a minute.
+
+The easiest way to get help:
+  Open an AI assistant (for example ChatGPT, Claude or Gemini), give
+  it the file  AI-HELP.txt  from this folder, and describe what
+  happens (a screenshot of the error helps a lot). AI-HELP.txt tells
+  the AI exactly how this helper works and how to fix common problems.
+
+Common problems:
+
+Problem: The launcher window stays completely BLACK
+  -> Start the helper again. If it keeps happening, start it with the
+     portable Wine: in a terminal run
+       bash install-propnight-revival.sh --portable
+
+Problem: The mouse cursor is INVISIBLE inside the launcher
+  -> Always start it with the desktop shortcut.
+  -> Don't use GameMode ("gamemoderun") or MangoHud with the launcher.
+
+Problem: The game hangs at "Initializing matchmaking"
+  -> Start the game from the LAUNCHER, not from Steam.
+  -> After Steam updated Propnight: start the launcher once, it
+     restores its files.
+
+Problem: The launcher can't find the game / there is no G: drive
+  -> Make sure Propnight is installed in Steam, then start the helper
+     again.
+  -> In the launcher: settings (gear icon) -> choose  G:\  as the
+     Propnight folder.
+
+Problem: The game is slow
+  -> Use the recommended settings above (DirectX 11 helps the most).
+  -> Plug in the charger.
+
+Problem: "Download check failed ... wrong SHA-256"
+     or "redirected to an unexpected server"
+  -> The helper stopped on purpose, for your safety. Check your
+     internet connection and try again later. Don't try to work
+     around it.
+
+The log file (for helpers or the AI):
+    ~/.local/share/propnight-revival-linux/install.log
+Before sharing it, replace your Linux user name in it with "user".
+
+
+---------------------------------------------------------------------
+ UPDATE / REPAIR / UNINSTALL
+---------------------------------------------------------------------
+
+Repair or update the setup:
+    Double-click "Install Propnight Revival" again.
+
+Remove EVERYTHING again (back to the start):
+    Double-click "Uninstall Propnight Revival" in the helper folder.
+    A window asks once -> click "Remove everything".
+    (Without a window: type  y  in the terminal and press Enter.)
+
+  This removes the Wine setup (with the launcher's saved login), its
+  Wine, winetricks, ALL downloads, the scripts, the log and all
+  shortcuts. Nothing else on your computer is touched.
+
+  It ONLY removes what the helper itself created. If its folder was
+  not made by the helper, it refuses and deletes nothing.
+
+  Double-click doesn't work? In a terminal, type  bash  and a space,
+  drag  install-propnight-revival.sh  into the window (KDE: choose
+  "Paste Location"), type  --uninstall  and press Enter.
+
+  Left on purpose: programs you agreed to install (you can remove
+  them with your software manager).
+  To also undo the Revival files in your game folder:
+  Steam -> Propnight -> right-click -> Properties -> Installed Files
+  -> "Verify integrity of game files".
+
+
+---------------------------------------------------------------------
+ SAFETY, PRIVACY, DISCLAIMER
+---------------------------------------------------------------------
+
+Short version:
+  - Never runs as administrator. Only asks for your password if you
+    agree to install a package it offers (always shown first).
+  - Windows programs normally only see the game folder, not your personal
+    files.
+  - Collects no personal data, sends nothing anywhere.
+  - Unofficial fan-made test version, provided "as is", without
+    warranty and without guaranteed functionality, at your own risk.
+
+Full text: SAFETY-AND-PRIVACY.txt   License: MIT (LICENSE file).

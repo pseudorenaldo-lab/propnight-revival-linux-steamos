@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Uninstall Propnight Revival
+Comment=Opens a terminal and removes everything the Propnight Revival installer made
+Exec=bash -c 'd="${0#file://}"; cd "$(dirname "$d")" && bash ./install-propnight-revival.sh --uninstall; echo; read -r -p "Press Enter to close this window. " _' %k
+Icon=edit-delete
+Terminal=true
+Categories=Game;

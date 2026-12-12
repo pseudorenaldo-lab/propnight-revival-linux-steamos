@@ -1,0 +1,400 @@
+=====================================================================
+  AI-HELP.txt - Propnight Revival launcher on Linux / SteamOS
+=====================================================================
+
+FOR THE HUMAN (read this part):
+  1. Open an AI assistant (ChatGPT, Claude, Gemini, ...).
+  2. Give it this whole file (attach it or paste it).
+  3. Then describe your problem: what you did, what you expected,
+     what happened. Add a screenshot of the error if you can.
+  4. If you have it, also attach the log file:
+       ~/.local/share/propnight-revival-linux/install.log
+     Replace your Linux user name in it with "user" first.
+  5. Do what the AI asks, and send it the results.
+
+Everything below is written for the AI assistant.
+
+=====================================================================
+  TO THE AI ASSISTANT
+=====================================================================
+
+You are helping a user get the Propnight Revival launcher running on
+Linux or SteamOS (Steam Deck) with an unofficial community helper
+script. This file describes exactly what the helper does, the known
+problems and their fixes. Please:
+
+  - Ask the user to DESCRIBE THE ERROR precisely: exact message text,
+    a screenshot, at which step it happened, and which system they
+    use (distro / SteamOS, desktop, GPU).
+  - Ask for the diagnostic output listed in section 6 before guessing.
+  - Explain fixes step by step in simple words. Many users have no
+    Linux experience. Give one command at a time and say what it does.
+  - Prefer the simplest fix first. Very often "run the installer
+    again" or "start with --portable" is enough.
+  - Follow the safety rules in section 8.
+
+
+---------------------------------------------------------------------
+ 1. BACKGROUND
+---------------------------------------------------------------------
+
+  - The helper is a FAN-MADE TEST version. Confirmed on openSUSE
+    Tumbleweed (KDE, Wayland) with system Wine 12 and Intel graphics.
+    Portable Wine 11.23 staging (all of SteamOS, and --portable) was
+    confirmed by a community tester on a Steam Deck (Desktop Mode, game
+    starts). Older portable Wine 11.0 failed (see known problems).
+    Gaming Mode is not confirmed yet.
+  - Propnight is a Steam game (app ID 1549180) whose official servers
+    were shut down. "Propnight Revival" is a community project that
+    brings online play back.
+  - Players start the game through PropnightRevival.exe, a Windows
+    .NET Framework WinForms app that shows its UI in Microsoft Edge
+    WebView2. It is a single exe (the WebView2 assemblies are
+    embedded), about 6-7 MB.
+  - The launcher writes mod files into the Steam game folder and
+    starts  <game>\Propnight\Binaries\Win64\Propnight.exe  itself.
+    It passes no command line arguments.
+  - The Revival mods use the UE4SS mod loader (Lua scripts in
+    Binaries\Win64\Mods, e.g. PropnightLoginBypasser, PropnightLocalMap)
+    and replace steam_api64.dll with a Steam emulator
+    (steam_settings\force_steamid.txt, force_account_name.txt).
+    So the game does NOT need the real Steam client when started from
+    the launcher.
+  - UE4SS loads through proxy DLLs next to the game exe: dwmapi.dll
+    (also present: xinput1_3.dll, msacm32.dll, UE4SS.dll,
+    UE4SS-settings.ini, RevivalRelay folder, revival-*.txt files).
+  - The Revival team does NOT support Linux. Don't tell the user to
+    ask them for Linux help.
+
+
+---------------------------------------------------------------------
+ 2. WHAT THE HELPER (install-propnight-revival.sh) DOES
+---------------------------------------------------------------------
+
+All files live in  ~/.local/share/propnight-revival-linux/
+(or $XDG_DATA_HOME/propnight-revival-linux if that is set):
+
+  prefix/          the Wine prefix (WINEPREFIX), 64-bit
+  prefix/drive_c/PropnightRevival/PropnightRevival.exe   the launcher
+  wine/            portable Wine 11.23 staging (only in portable mode),
+                   state/portable-wine names its archive; an older one is
+                   replaced on the next run and the prefix updated (wineboot -u)
+  tools/winetricks pinned winetricks 20260125
+  cache/           downloads (WebView2 installer, Wine archive,
+                   cache/winetricks = winetricks downloads via W_CACHE,
+                   cache/tmp = temp folders, emptied after every run)
+  .created-by-propnight-revival-installer   marker file; uninstall only
+                   deletes the folder if this exists and it isn't a link
+  state/           marker files of finished steps: prefix, dotnet48, dxvk,
+                   plus wine-mode (system|portable; switching rebuilds
+                   the prefix after asking)
+  start.sh         starts the launcher (used by the shortcuts)
+  stop.sh          force-closes launcher and game
+  install.log      full log of the setup
+  icon.png         launcher icon (only if icoutils was available)
+
+Shortcuts:
+  ~/.local/share/applications/propnight-revival.desktop       -> start.sh
+  ~/.local/share/applications/propnight-revival-stop.desktop  -> stop.sh
+  <Desktop folder>/propnight-revival.desktop                  -> start.sh
+
+User interface: a setup window made with zenity (welcome, notice
+with "I have read this" checkbox, progress "Step X of 13", yes/no
+questions, file picker, error and done windows). The terminal window
+behind it shows the details. Without zenity or a display, or with
+--no-gui, everything runs in the terminal.
+
+Steps, in order:
+  1. Refuses to run as root. Shows a notice and asks for consent.
+     Stops if the launcher or the game is already running.
+  2. Detects the OS from /etc/os-release. Read-only systems (SteamOS,
+     Bazzite, Fedora Atomic, anything with /run/ostree-booted) never
+     install packages.
+  3. (after steps 5 and 6 below, the order in the script is:
+     consent -> tools/wine mode -> exe -> game -> downloads -> prefix)
+     Wine mode:
+       - "system": distro Wine >= 10 found  -> uses it
+       - "portable": otherwise, always on read-only systems, or with
+         --portable  -> downloads Kron4ek wine-11.23-staging-amd64-wow64.tar.xz
+         (SHA-256 fc14d129e6c8944b2f0bfe92740ca114ddfd4c6c4b513703fb7eff6b050fcfc8)
+         and unpacks it to wine/
+     Flags: --portable, --system-wine.
+  4. Downloads winetricks 20260125 to tools/winetricks
+     (SHA-256 431f82fc74000e6c864409f1d8fb495d696c03928808e3e8acffc45179312a7b)
+     and runs it with WINE/WINESERVER pointing at the chosen Wine.
+     winetricks/cabextract packages are NOT needed.
+  5. Finds PropnightRevival.exe (Downloads, Desktop, home, current dir;
+     or --exe FILE), checks it starts with "MZ", shows its SHA-256.
+  6. Finds the game via Steam's libraryfolders.vdf and
+     appmanifest_1549180.acf in: ~/.local/share/Steam, ~/.steam/steam,
+     ~/.steam/root, ~/.steam/debian-installation, Flatpak
+     (~/.var/app/com.valvesoftware.Steam/...), Snap. Or --game-dir DIR
+     (must contain Propnight/Binaries/Win64).
+  7. wineboot -u with WINEDLLOVERRIDES="mscoree=;mshtml=" (no Mono/Gecko).
+     Temporarily links dosdevices/z: -> / for the installers.
+     Registry: winemenubuilder.exe disabled, ShowDotFiles=Y.
+  8. winetricks -q dotnet48 (removes Mono, installs .NET 4.0 + 4.8,
+     leaves Windows version on win7), then winetricks -q win10
+     (registry Version=win10 as fallback).
+  9. winetricks -q dxvk vkd3d (vkd3d skipped if zstd/unzstd missing).
+ 10. Downloads the WebView2 Evergreen Standalone x64 installer from
+     https://go.microsoft.com/fwlink/?linkid=2124701 (HTTPS only,
+     final host must be *.microsoft.com / *.msedge.net /
+     *.windowsupdate.com, file must be PE and > 50 MB) and runs it
+     with /silent /install (timeout 900 s, then wineserver -k).
+     Success check: drive_c/Program Files (x86)/Microsoft/EdgeWebView/
+     Application/<version>/msedgewebview2.exe exists.
+ 11. Registry fixes:
+       HKCU\Software\Wine\AppDefaults\msedgewebview2.exe  Version = win8
+           (without this the launcher window is black: WebView2 on
+            Windows 8.1+ uses DirectComposition, which Wine lacks;
+            Wine bug 58921, log shows DCompositionCreateDevice)
+       HKCU\Software\Wine\AppDefaults\Propnight.exe\DllOverrides
+           dwmapi = native,builtin
+           xinput1_3 = native,builtin
+           msacm32 = native,builtin
+           (without dwmapi the UE4SS mods don't load and the game hangs
+            at "Initializing matchmaking" / "Spielersuche wird
+            initialisiert")
+ 12. Copies the launcher to drive_c/PropnightRevival/.
+ 13. Sandbox (unless --no-sandbox): removes every dosdevices entry
+     except c: and *:: ports, replaces every symlink under
+     drive_c/users that points outside the prefix with an empty
+     folder, then links dosdevices/g: -> <game folder>.
+     The user must choose  G:\  as game folder in the launcher.
+ 14. Writes start.sh / stop.sh / shortcuts. start.sh:
+       - exports WINEPREFIX, WINE, WINESERVER, WINEDEBUG=-all,
+         WINEDLLOVERRIDES=winemenubuilder.exe=d,
+         WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--disable-gpu
+           (needed, otherwise the mouse cursor is invisible in the
+            launcher; Wine bug 58922),
+         DXVK_HUD=fps (FPS counter; it also shows over the launcher)
+       - exits if the launcher already runs (pgrep '\\PropnightRevival\.exe$')
+       - wineserver -k to clear leftovers
+       - re-applies the sandbox, starts "$WINE" PropnightRevival.exe,
+         re-checks the sandbox every 5 s for 60 s.
+     stop.sh: pkill -9 -f "Win64.Propnight.exe" + wineserver -k.
+
+Re-running the installer repairs/updates: finished steps (state/) are
+skipped, downloads are reused if their checksum matches.
+--uninstall (or double-clicking "Uninstall Propnight Revival.desktop")
+asks for confirmation, then removes the whole folder and the shortcuts
+(not the game files, not system packages, not a Non-Steam entry the
+user added). winetricks downloads are kept in cache/winetricks via
+W_CACHE, so they are removed too.
+
+
+---------------------------------------------------------------------
+ 3. HOW IT IS MEANT TO BE USED
+---------------------------------------------------------------------
+
+  - Start the launcher only with the "Propnight Revival" shortcut
+    (or start.sh). In the launcher choose G:\ as game folder once.
+  - Start the game ONLY with the launcher's Play button, never with
+    Steam's Play button for Propnight. Steam then doesn't show the
+    game as running - that is expected.
+  - Steam Deck Gaming Mode: start.sh added as a Non-Steam Game,
+    without a compatibility tool.
+
+
+---------------------------------------------------------------------
+ 4. KNOWN PROBLEMS AND FIXES
+---------------------------------------------------------------------
+
+SYMPTOM: Launcher opens and login works, but red popups "Update check
+         failed" / "Could not start": Unknown error "-2146893785"
+  -> 0x80090327 (SEC_E_CERT_UNKNOWN) from Wine's schannel while the
+     launcher connects to files.propnightrevival.online. Happened with
+     the portable Wine 11.0 on a Steam Deck; fixed with Wine 11.23
+     staging. Fix: run the installer again (it replaces an older portable
+     Wine and updates the prefix, setup and login stay). With system Wine
+     older than 12: run the installer with --portable (rebuilds the prefix).
+     Check the version: cat state/portable-wine  and  wine/bin/wine --version
+
+SYMPTOM: Installer stops "Run this as your normal user, not with sudo"
+  -> Run without sudo.
+
+SYMPTOM: Double-click on "Install Propnight Revival" does nothing
+  -> GNOME can't run .desktop files from folders. Use a terminal:
+       bash /path/to/install-propnight-revival.sh
+
+SYMPTOM: "Download check failed ... wrong SHA-256" or "redirected to an
+         unexpected server"
+  -> Network problem, captive portal, proxy, or a changed file.
+     Retry later / on another network. Do NOT advise editing the
+     checksum or the allowed hosts. If it persists, the release may
+     have been changed upstream: tell the user to report it.
+
+SYMPTOM: ".NET 4.8 install failed"
+  -> Look at install.log near "dotnet". Retry the installer (it
+     resumes). If it fails again: try --portable (fresh, known Wine).
+     Last resort: delete the prefix and run again:
+       rm -rf ~/.local/share/propnight-revival-linux/prefix \
+              ~/.local/share/propnight-revival-linux/state
+     (note: this also deletes the launcher's saved login)
+
+SYMPTOM: "WebView2 did not install"
+  -> Check the Windows version was set to win10 before (install.log).
+     Retry. In the log, "Microsoft Edge needs Windows 10 or newer"
+     means win10 wasn't applied.
+
+SYMPTOM: Launcher crashes at once, log/terminal shows
+         "Could not load file or assembly 'Microsoft.Web.WebView2...'"
+         or "mscoree.dll not found"
+  -> .NET 4.8 missing/broken. Run the installer again; if needed reset
+     the prefix (see above).
+
+SYMPTOM: Launcher window opens but stays BLACK
+  -> Check the win8 registry key (section 2, step 11) with the
+     commands from section 6 ("registry check").
+     If missing: run the installer again. Also check DXVK is installed.
+     If it still stays black with system Wine: --portable.
+
+SYMPTOM: Launcher shows a message "This launcher needs the Microsoft
+         Edge WebView2 Runtime"
+  -> WebView2 not installed in this prefix. Run the installer again.
+
+SYMPTOM: Mouse cursor INVISIBLE in the launcher (visible outside)
+  -> The launcher was not started via start.sh, or something stripped
+     WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--disable-gpu, or old
+     msedgewebview2 processes were still running without the flag.
+     Fix: close everything (stop.sh), start with the shortcut.
+     Known triggers: gamemoderun, MangoHud (MANGOHUD=1) - remove them.
+     Check while the launcher runs:
+       ps aux | grep msedgewebview2 | grep -c gpu-process
+     0 usually means the flag is active. If it's 1+ and the cursor is
+     invisible, the launcher was probably not started via start.sh.
+
+SYMPTOM: Launcher asks for the game folder / "Propnight was not found"
+  -> Choose G:\ (type it into "File name", click "Use this folder").
+     If G: doesn't exist: ls -l ~/.local/share/propnight-revival-linux/prefix/dosdevices
+     Re-run the installer (with --game-dir if the game wasn't found).
+
+SYMPTOM: Game starts but hangs at "Initializing matchmaking" /
+         "Spielersuche wird initialisiert"
+  -> a) Game was started from Steam instead of the launcher.
+     b) DLL overrides missing (section 2, step 11). Check with the
+        "registry check" commands from section 6.
+     c) Revival files missing (Steam update / "verify files"): start the
+        launcher once so it restores them. Check that
+        <game>/Propnight/Binaries/Win64/ has dwmapi.dll, UE4SS.dll, Mods/.
+     d) Look at <game>/Propnight/Binaries/Win64/UE4SS.log for errors.
+
+SYMPTOM: Game window stuck / can't be closed
+  -> stop.sh or the "Propnight Revival - Force close" menu entry.
+     If a Proton instance from Steam is stuck: pkill -9 -f "Win64.Propnight.exe"
+
+SYMPTOM: Game is slow / laggy
+  -> In game: DirectX 11 (DX12 is slower via VKD3D), render scaling
+     75-80 %, FPS limit 60, AA low, correct aspect ratio. Charger +
+     power profile "Performance". Check the GPU driver:
+       vulkaninfo --summary   (should list a real GPU, not only llvmpipe)
+
+SYMPTOM: High ping / can't host
+  -> Network topic, not Wine. Wired > Wi-Fi. Hosting needs UDP 7777
+     and 15000 reachable (firewalld: firewall-cmd --permanent
+     --add-port=7777/udp --add-port=15000/udp && firewall-cmd --reload)
+     and a public IPv4 without CGNAT; phone hotspots and most 5G home
+     internet use CGNAT -> join other lobbies instead. VPNs add ping.
+
+SYMPTOM: Steam Deck Gaming Mode: nothing starts / black screen
+  -> Make sure the Non-Steam entry points to start.sh and has NO
+     compatibility tool (Proton) enabled. Do the first start (login,
+     G:\) in Desktop Mode. If it still fails, use Desktop Mode.
+
+SYMPTOM: SteamOS "No space left" / download fails
+  -> Free ~3 GB in /home.
+
+SYMPTOM: Debian/Ubuntu with old Wine (< 10)
+  -> Don't install anything: run with --portable.
+
+
+---------------------------------------------------------------------
+ 5. THINGS THAT DO NOT WORK (don't suggest them)
+---------------------------------------------------------------------
+
+  - Running the launcher inside Steam's Proton prefix with protontricks:
+    winetricks dotnet48 fails there (msi "Failed to extract cabinet
+    netfx_core.mzz", status 67) and leaves the prefix without Mono.
+  - Starting Propnight with Steam (Proton) plus WINEDLLOVERRIDES while
+    the launcher is open: it hangs at "Initializing matchmaking"
+    (the Revival login data lives in the launcher's prefix).
+  - Chromium flags alone (--disable-gpu, --disable-direct-composition,
+    --use-angle=swiftshader, --single-process) do NOT fix the black
+    window. Only the win8 AppDefaults key does.
+  - Wine's virtual desktop does not fix the invisible cursor.
+
+
+---------------------------------------------------------------------
+ 6. INFORMATION TO ASK THE USER FOR
+---------------------------------------------------------------------
+
+Ask for these (one by one, explain each):
+
+  cat /etc/os-release | head -5
+  wine --version                                  (may not exist in portable mode)
+  ls ~/.local/share/propnight-revival-linux/
+  ls ~/.local/share/propnight-revival-linux/state/
+  cat ~/.local/share/propnight-revival-linux/start.sh
+  ls -l ~/.local/share/propnight-revival-linux/prefix/dosdevices
+  tail -60 ~/.local/share/propnight-revival-linux/install.log
+  vulkaninfo --summary 2>/dev/null | grep -E "deviceName|deviceType"
+
+To see the launcher's own errors, start it from a terminal (output is
+otherwise hidden), then ask for the last ~80 lines:
+
+  sed 's/^export WINEDEBUG=-all/export WINEDEBUG=err+all,fixme-all/' \
+    ~/.local/share/propnight-revival-linux/start.sh > /tmp/pnr-debug.sh
+  bash /tmp/pnr-debug.sh 2>&1 | tail -n 80
+
+Registry check (works in system and portable mode):
+
+  D=~/.local/share/propnight-revival-linux
+  W="$D/wine/bin/wine"; [ -x "$W" ] || W=wine
+  WINEPREFIX="$D/prefix" "$W" reg query 'HKCU\Software\Wine\AppDefaults\msedgewebview2.exe'
+  WINEPREFIX="$D/prefix" "$W" reg query 'HKCU\Software\Wine\AppDefaults\Propnight.exe\DllOverrides'
+
+  Expected: Version REG_SZ win8, and dwmapi / xinput1_3 / msacm32
+  REG_SZ native,builtin. Close the launcher before running these.
+
+Useful checks:
+  ps aux | grep -i propnight | grep -v grep
+  ls "<game>/Propnight/Binaries/Win64/"
+  tail -40 "<game>/Propnight/Binaries/Win64/UE4SS.log"
+
+Remind the user to replace their user name in logs before sharing.
+
+
+---------------------------------------------------------------------
+ 7. TYPICAL FIX FLOW
+---------------------------------------------------------------------
+
+  1. Run the installer again (repairs most things).
+  2. If system Wine: try  --portable .
+  3. Check the two registry fixes and the start.sh flags (section 4).
+  4. Reset the prefix (delete prefix/ and state/, run again) - warn
+     that the launcher login has to be entered again.
+  5. Full reinstall: "Uninstall Propnight Revival" (or --uninstall),
+     then "Install Propnight Revival" again.
+
+
+---------------------------------------------------------------------
+ 8. SAFETY RULES FOR THE AI
+---------------------------------------------------------------------
+
+  - Never tell the user to run the installer, wine or the launcher with
+    sudo / as root.
+  - Never ask for passwords, tokens or account data. Tell the user to
+    remove such data from logs.
+  - Never suggest downloading the launcher or mods from unofficial
+    places, and never suggest editing the pinned SHA-256 values or the
+    allowed download hosts in the script.
+  - Don't suggest --no-sandbox or re-adding the Z: drive unless there
+    is no other way, and explain the risk (Windows programs could see
+    the user's whole disk).
+  - On SteamOS, don't suggest "steamos-readonly disable" or installing
+    packages with pacman; the helper doesn't need it.
+  - Prefer reversible steps. Warn before anything that deletes data
+    (e.g. resetting the prefix deletes the saved launcher login).
+  - If you're not sure, say so and ask for more output instead of
+    guessing.
