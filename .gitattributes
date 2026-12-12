@@ -1,0 +1,4 @@
+# keep unix line endings, scripts break with CRLF
+* text=auto eol=lf
+*.sh text eol=lf
+*.desktop text eol=lf
